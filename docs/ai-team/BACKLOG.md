@@ -369,44 +369,6 @@ here moved to `## Ready` once UX/UI Director's design landed, 2026-09-11.)_
   wins, or whether both stay and are shown together.
 - **Status**: Not started.
 
-### Background lead-discovery `maxSearchUses: 5` is very likely under-budgeted relative to real usage — real cost tradeoff, needs sign-off
-
-- **Problem**: found during the 2026-09-07 prospect-pipeline audit.
-  `discoverLeads()`'s weekly background rotation calls `searchCandidates()`
-  with `maxSearchUses: 5` (`discover-leads.ts:173`'s default);
-  `searchProspectsNow()` (the on-demand "Search now"/"Find prospects now"
-  path) uses `10`. Live testing at `maxSearchUses: 10` found the model
-  consumed the **full** 10-call budget in 5 of 6 real test locations —
-  including a small-town control search that should have been "easy" —
-  strongly suggesting the model is being budget-constrained rather than
-  concluding "nothing more to find." The background rotation's budget of
-  5 was not itself live-tested in this audit (out of scope for the
-  dispatch), but given the on-demand evidence, it is very likely also
-  fully consumed rather than a natural stopping point, meaning the weekly
-  cron is plausibly leaving real, findable prospects on the table purely
-  due to search-budget ceiling, not model judgment.
-- **Objective**: not decided here — raising `maxSearchUses` for the
-  background rotation would plausibly increase weekly discovery yield,
-  but at a real, ongoing incremental Anthropic API cost across every
-  org's weekly cron run (13 cron jobs already exist; this is one of them,
-  running for every paying + internal org, every week). This is exactly
-  the kind of "ongoing infrastructure cost" `docs/ai-team/README.md`'s
-  approval boundary calls out — not something to change unilaterally.
-- **Priority**: P2 — real, evidenced (indirectly) cost/yield tradeoff,
-  but requires an explicit decision, not urgent to force.
-- **Relevant agent**: Growth & Analytics (model the real cost delta of
-  e.g. 5→8 or 5→10 calls/pair × `PAIRS_PER_RUN` × org count) → Hamish
-  (sign-off) → Lead Engineer (bump the constant).
-- **Dependencies**: Hamish's explicit sign-off — a new ongoing cost.
-- **Status**: Done (2026-09-07). Hamish signed off directly (asked, not
-  inferred) on raising the background rotation's `maxSearchUses` to match
-  `searchProspectsNow()`'s existing `10`, accepting the real recurring
-  Anthropic cost increase. `discover-leads.ts`'s `searchCandidates()`
-  default changed from `{ minResults: 2, maxResults: 4, maxSearchUses: 5 }`
-  to `{ minResults: 2, maxResults: 4, maxSearchUses: 10 }` — `minResults`/
-  `maxResults` untouched (search-budget-only change). See
-  `docs/ai-team/DECISIONS.md`'s 2026-09-07 entry for the full reasoning.
-
 ### `computeScoreBreakdown`'s `value` dimension is currency-blind — low priority, but HamishAI's own org is now a live multi-currency case
 
 - **Problem**: `VALUE_BAND_SCORE` (`value-band.ts:16`) scores a value band
@@ -498,6 +460,78 @@ here moved to `## Ready` once UX/UI Director's design landed, 2026-09-11.)_
 - **Relevant agent**: Lead Engineer.
 - **Dependencies**: none.
 - **Status**: Not started.
+
+### Dormancy signal for trialing/paying orgs with zero real activity
+
+- **Problem**: Studio Design Audit Phase 1 (Growth & Analytics) found the
+  only automated re-engagement mechanism today is trial-deadline-driven
+  (`trial-reminders.ts`) — there's no "you signed up and never came back"
+  signal, the most common real early-SaaS drop-off pattern. No
+  "last active" column or query exists anywhere in `/studio` today; this
+  would need new instrumentation against `usage_events`/`ai_call_log`,
+  not a guess.
+- **Objective**: instrumentation first (what does "inactive" actually
+  mean against real rows), a real email/digest addition second.
+- **Priority**: P2 (worth doing) for the instrumentation question itself;
+  the email/digest half is explicitly **not** approved to build without
+  Hamish's own sign-off first.
+- **Explicit constraint, not to be missed**: this sits close enough to
+  the standing pre-2026-11-09 no-outreach rule (`PRODUCT.md`) that Growth
+  & Analytics' own Phase 1 review flagged it as a borderline case —
+  arguably fine as inbound-account-lifecycle mail (same category as the
+  existing trial reminders), not solicitation of a new prospect, but that
+  judgment call is Hamish's to make explicitly before anything is built,
+  not assumed by whichever agent picks this up.
+- **Relevant agent**: Growth & Analytics (design the "what counts as
+  active" query) → Product Director (confirm the outreach-constraint
+  framing with Hamish before scoping further).
+- **Dependencies**: Hamish's explicit sign-off on the outreach-framing
+  question before any email/digest is built.
+- **Status**: Not started.
+
+## Needs review
+
+_(none yet)_
+
+## Complete
+
+### Background lead-discovery `maxSearchUses: 5` is very likely under-budgeted relative to real usage — real cost tradeoff, needs sign-off
+
+- **Problem**: found during the 2026-09-07 prospect-pipeline audit.
+  `discoverLeads()`'s weekly background rotation calls `searchCandidates()`
+  with `maxSearchUses: 5` (`discover-leads.ts:173`'s default);
+  `searchProspectsNow()` (the on-demand "Search now"/"Find prospects now"
+  path) uses `10`. Live testing at `maxSearchUses: 10` found the model
+  consumed the **full** 10-call budget in 5 of 6 real test locations —
+  including a small-town control search that should have been "easy" —
+  strongly suggesting the model is being budget-constrained rather than
+  concluding "nothing more to find." The background rotation's budget of
+  5 was not itself live-tested in this audit (out of scope for the
+  dispatch), but given the on-demand evidence, it is very likely also
+  fully consumed rather than a natural stopping point, meaning the weekly
+  cron is plausibly leaving real, findable prospects on the table purely
+  due to search-budget ceiling, not model judgment.
+- **Objective**: not decided here — raising `maxSearchUses` for the
+  background rotation would plausibly increase weekly discovery yield,
+  but at a real, ongoing incremental Anthropic API cost across every
+  org's weekly cron run (13 cron jobs already exist; this is one of them,
+  running for every paying + internal org, every week). This is exactly
+  the kind of "ongoing infrastructure cost" `docs/ai-team/README.md`'s
+  approval boundary calls out — not something to change unilaterally.
+- **Priority**: P2 — real, evidenced (indirectly) cost/yield tradeoff,
+  but requires an explicit decision, not urgent to force.
+- **Relevant agent**: Growth & Analytics (model the real cost delta of
+  e.g. 5→8 or 5→10 calls/pair × `PAIRS_PER_RUN` × org count) → Hamish
+  (sign-off) → Lead Engineer (bump the constant).
+- **Dependencies**: Hamish's explicit sign-off — a new ongoing cost.
+- **Status**: Done (2026-09-07). Hamish signed off directly (asked, not
+  inferred) on raising the background rotation's `maxSearchUses` to match
+  `searchProspectsNow()`'s existing `10`, accepting the real recurring
+  Anthropic cost increase. `discover-leads.ts`'s `searchCandidates()`
+  default changed from `{ minResults: 2, maxResults: 4, maxSearchUses: 5 }`
+  to `{ minResults: 2, maxResults: 4, maxSearchUses: 10 }` — `minResults`/
+  `maxResults` untouched (search-budget-only change). See
+  `docs/ai-team/DECISIONS.md`'s 2026-09-07 entry for the full reasoning.
 
 ### Build `StudioEmptyState` and `ConfirmDeleteButton` shared primitives, retrofit existing sites
 
@@ -645,40 +679,6 @@ here moved to `## Ready` once UX/UI Director's design landed, 2026-09-11.)_
   (the banner's own range, not the pill's 4-7-day window) — but this is a
   copy-only change with the visibility gate itself untouched, and
   `tsc`/`eslint`/full `vitest` suite (467/467)/`npm run build` all green.
-
-### Dormancy signal for trialing/paying orgs with zero real activity
-
-- **Problem**: Studio Design Audit Phase 1 (Growth & Analytics) found the
-  only automated re-engagement mechanism today is trial-deadline-driven
-  (`trial-reminders.ts`) — there's no "you signed up and never came back"
-  signal, the most common real early-SaaS drop-off pattern. No
-  "last active" column or query exists anywhere in `/studio` today; this
-  would need new instrumentation against `usage_events`/`ai_call_log`,
-  not a guess.
-- **Objective**: instrumentation first (what does "inactive" actually
-  mean against real rows), a real email/digest addition second.
-- **Priority**: P2 (worth doing) for the instrumentation question itself;
-  the email/digest half is explicitly **not** approved to build without
-  Hamish's own sign-off first.
-- **Explicit constraint, not to be missed**: this sits close enough to
-  the standing pre-2026-11-09 no-outreach rule (`PRODUCT.md`) that Growth
-  & Analytics' own Phase 1 review flagged it as a borderline case —
-  arguably fine as inbound-account-lifecycle mail (same category as the
-  existing trial reminders), not solicitation of a new prospect, but that
-  judgment call is Hamish's to make explicitly before anything is built,
-  not assumed by whichever agent picks this up.
-- **Relevant agent**: Growth & Analytics (design the "what counts as
-  active" query) → Product Director (confirm the outreach-constraint
-  framing with Hamish before scoping further).
-- **Dependencies**: Hamish's explicit sign-off on the outreach-framing
-  question before any email/digest is built.
-- **Status**: Not started.
-
-## Needs review
-
-_(none yet)_
-
-## Complete
 
 ### Public `/help` page — pre-signup/new-signup documentation for the Agency Platform
 

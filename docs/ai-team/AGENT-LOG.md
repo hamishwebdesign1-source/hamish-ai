@@ -726,3 +726,29 @@ entries and the "Wire outreach-kit to Top Prospects" entry were the
 same bug, already caught and fixed earlier today).
 
 No application code touched — docs-only.
+
+## 2026-09-16 — BACKLOG.md hygiene sweep, part 2: 5 more already-shipped entries misfiled
+
+Continuing the same audit from the last sweep — checked the remaining
+`## Not started` entries the same way (verified against real evidence,
+not trusted at face value). Found 5 more already-closed entries still
+sitting under `## Not started`, each with its own "Status:
+Complete/shipped" or "Status: Done" note already written in the body:
+the `maxSearchUses` sign-off (2026-09-07, Hamish approved directly),
+`StudioEmptyState`/`ConfirmDeleteButton` (`4422038`), the 4-way
+assignee-select consolidation (`98516a8`), the provenance-line
+standardization (`d3473d1`), and the trial-pill phrasing reconciliation
+(`5dc5e93`). Moved all five to `## Complete`.
+
+`## Not started` now holds exactly 8 items, all genuinely unstarted:
+the `/script` sticky phase-jump nav, surfacing `recommended_services`
+in Studio's research summary, the `computeLeadScore`/
+`computeScoreBreakdown` ranking mismatch, the currency-blind `value`
+dimension, "Search now"'s no-explanation-for-zero-results gap, prospect
+dedup's name-only matching, `discoverLeads()`/`searchProspectsNow()`'s
+duplicated billing logic, and the dormancy-signal instrumentation
+question. This is now a trustworthy list — every remaining item was
+individually checked against `git log`, not assumed correct because it
+was filed there.
+
+No application code touched — docs-only.
