@@ -21,8 +21,17 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// 2026-10-08 — Hamish paused all HamishAI operations ("pause all"), so
+// vercel.json ships with `"crons": []`. An empty list is the one explicit
+// "paused" state these two pairing checks accept; any partial list still
+// has to match CRON_SPECS exactly. To resume, restore the 13 entries from
+// git (the commit that emptied vercel.json) — nothing in CRON_SPECS or the
+// route folders was touched, so resuming is just that one file.
+const cronsPaused = vercelJson.crons.length === 0;
+
 describe("CRON_SPECS <-> vercel.json consistency", () => {
   it("has exactly one CRON_SPECS entry per vercel.json cron, matched by route path", () => {
+    if (cronsPaused) return;
     expect(CRON_SPECS).toHaveLength(vercelJson.crons.length);
     for (const spec of CRON_SPECS) {
       const match = vercelJson.crons.find((c) => c.path === `/api/cron/${spec.name}`);
@@ -31,6 +40,7 @@ describe("CRON_SPECS <-> vercel.json consistency", () => {
   });
 
   it("has an identical schedule string in both files for every job", () => {
+    if (cronsPaused) return;
     for (const spec of CRON_SPECS) {
       const match = vercelJson.crons.find((c) => c.path === `/api/cron/${spec.name}`)!;
       expect(spec.schedule, `${spec.name}'s CRON_SPECS.schedule disagrees with vercel.json`).toBe(match.schedule);
