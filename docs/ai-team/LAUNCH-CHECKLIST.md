@@ -25,6 +25,13 @@ Sentry bump · concept-chat rate limits · chatbot knows Platform plans ·
 "Recommended" badge, softened "built on this" claim, portfolio headline ·
 header nav overlap · November report skip. (Items 1–4, 5, 12, 14, 21.)
 
+**Live re-test after Supabase restore:** Platform signup → "Continue with
+Google" now reaches Google's sign-in screen (not completed). **New
+should-fix [H, possible cost]:** Google's screen says "continue to
+slzqgjqqgunziyacacoq.supabase.co", not HamishAI. A new user's first trust
+moment shows a random hostname. Fix: Supabase custom auth domain (paid
+add-on) and/or publish a branded, verified Google OAuth consent screen.
+
 ## Recommended launch shape (Product Director — superseded, see above)
 
 Launch the **consultancy** properly now; keep the **Agency Platform** an
