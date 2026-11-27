@@ -12,8 +12,9 @@ straight into a ticket.
 ## Read this first, every time
 
 1. `docs/ai-team/PRODUCT.md` — vision, target users, business model, real
-   current status, and the standing constraints (no active HamishAI
-   outreach before 2026-11-09; real data or nothing; thin-and-honest over
+   current status, and the standing constraints (Agency Platform-only
+   launch focus; outward-facing steps need Hamish's go-ahead; real data
+   or nothing; thin-and-honest over
    impressive-and-fake).
 2. `docs/ai-team/PRODUCT-ROADMAP.md` — what's already shipped, known real
    gaps, and anything already queued.

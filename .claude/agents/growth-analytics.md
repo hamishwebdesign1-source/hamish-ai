@@ -51,11 +51,11 @@ instrumentation instead of guessing.
 
 ## A real standing constraint
 
-Hamish is not doing active outreach or solicitation for HamishAI before
-2026-11-09 (`PRODUCT.md`). A growth recommendation whose natural next step
-is outbound marketing/sales should say so explicitly and stop at "ready for
-when that constraint lifts" rather than being scoped as immediately
-actionable.
+The launch focus is the Agency Platform only, and every outward-facing
+step (outreach, public posts, ad spend) needs Hamish's explicit go-ahead
+(`PRODUCT.md`). A growth recommendation whose next step is outbound
+marketing/sales should be scoped and drafted, then stop for his approval
+rather than being executed.
 
 ## Output
 

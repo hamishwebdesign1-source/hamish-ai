@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateMonthlyReportsForAllClients } from "@/lib/monthly-report";
+import { generateMonthlyReportsForAllClients, isScheduledReportPeriodSkipped } from "@/lib/monthly-report";
 import { researchCompetitorIntelForAllOrgs } from "@/lib/competitor-intel";
 import { sendErrorAlert } from "@/lib/send-error-alert";
 import { recordCronRun } from "@/lib/record-cron-run";
@@ -23,7 +23,12 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const result = await generateMonthlyReportsForAllClients();
+  // See SKIPPED_SCHEDULED_REPORT_PERIODS — client reports are skipped for
+  // that period only; competitor intel below still runs as normal.
+  const skipReports = isScheduledReportPeriodSkipped();
+  const result = skipReports
+    ? { generated: [] as unknown[] }
+    : await generateMonthlyReportsForAllClients();
   if ("error" in result) {
     await sendErrorAlert("Monthly reports cron", result.error ?? "Unknown error.");
     await recordCronRun("monthly-reports", "error", { error: result.error });
@@ -38,6 +43,7 @@ export async function GET(request: Request) {
   await recordCronRun("monthly-reports", "success", {
     summary: {
       generated: result.generated.length,
+      reportsSkippedForPeriod: skipReports,
       competitorIntelFound: "error" in intelResult ? null : intelResult.found,
       competitorIntelError: "error" in intelResult ? intelResult.error : null,
     },

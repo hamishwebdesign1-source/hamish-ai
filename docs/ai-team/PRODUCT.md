@@ -60,13 +60,18 @@ personas, quotes, or "users have told us" claims that don't exist.
   right now should mostly be building the instrumentation and asking "what
   would we need to measure to answer this," not reporting numbers that
   don't exist.
-- Hamish is currently employed elsewhere (NatWest) until 2026-11-09.
-  **No active outreach or solicitation for HamishAI before that date** —
-  this is a real, standing constraint on any mission's scope, not a
-  suggestion. Product/build work, and passive/inbound-only surfaces, are
-  fine; anything that reads as Hamish actively selling or soliciting is not,
-  until that date passes. If a mission's natural next step is outreach,
-  say so and stop there rather than executing it.
+- **Launch focus (2026-11-27): the Agency Platform only.** HamishAI was
+  paused 2026-10-08 and restarted 2026-11-27; Hamish chose to hard launch
+  the "build your own AI agency" Platform (the "/" homepage, `/platform/*`,
+  `/studio`) and focus on nothing else. The consultancy pages (`/agency`,
+  `/services`, etc.) stay live but are not a launch priority — don't
+  propose consultancy work unless asked. Checklist:
+  `docs/ai-team/LAUNCH-CHECKLIST.md`.
+- The old "no outreach before 2026-11-09" constraint (Hamish's former
+  employment) has expired. Outreach is allowed, but every outward-facing
+  step — turning on an outreach channel, a public post or announcement,
+  any spend — still needs Hamish's explicit go-ahead. Agents draft; Hamish
+  sends and publishes.
 
 ## Product principles (already established, hold the line on these)
 

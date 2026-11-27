@@ -104,19 +104,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {/* The homepage is Platform-first, so a small-business owner
-              sent to hamishai.org by word of mouth or outreach had no route
-              to the consultancy at all (2026-11-27 launch review). Muted and
-              xl-only on desktop so it doesn't crowd the primary CTA; also
-              in the mobile menu below. */}
-          {isPlatformContext && (
-            <Link
-              href="/agency"
-              className="hidden whitespace-nowrap text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground xl:inline"
-            >
-              Running a local business? →
-            </Link>
-          )}
           {/* Deliberately not in siteConfig.nav, alongside the pages
               that sell Hamish AI's own services — real feedback (a Skool
               reply, 19 Aug 2026) flagged that a local business owner
@@ -226,15 +213,6 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
               >
                 Launch an AI agency →
-              </Link>
-            )}
-            {isPlatformContext && (
-              <Link
-                href="/agency"
-                className="text-center text-xs text-muted-foreground underline decoration-border underline-offset-4"
-                onClick={() => setOpen(false)}
-              >
-                Running a local business? →
               </Link>
             )}
           </div>

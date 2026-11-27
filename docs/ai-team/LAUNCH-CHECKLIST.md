@@ -11,7 +11,21 @@ production-data questions below are still open.
 **[H]** = needs Hamish (a decision, a dashboard action, or approval).
 **[E]** = engineering work, ready to build once approved.
 
-## Recommended launch shape (Product Director — pending Hamish's decision)
+## Status update (2026-11-27, later the same day)
+
+**Decided by Hamish:** launch the **Agency Platform only** (not the
+Product Director's consultancy-led shape below, which is kept for the
+record). November maintenance is written off; November monthly reports
+are skipped. Consultancy items (founding offer, About page, `/book`,
+outreach compliance for cold email) are deprioritised.
+
+**Done:** Supabase restored (Hamish) · crons restored with age caps on
+inbox triage and auto follow-ups (`fb5b447`, live) · Next 16.4.6 +
+Sentry bump · concept-chat rate limits · chatbot knows Platform plans ·
+"Recommended" badge, softened "built on this" claim, portfolio headline ·
+header nav overlap · November report skip. (Items 1–4, 5, 12, 14, 21.)
+
+## Recommended launch shape (Product Director — superseded, see above)
 
 Launch the **consultancy** properly now; keep the **Agency Platform** an
 open door (self-serve stays live, 5–10 hand-invited design partners) rather

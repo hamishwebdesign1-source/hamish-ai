@@ -18,6 +18,7 @@ for the topic to check it isn't already decided or rejected.
 
 ## Index (newest first)
 
+- 2026-11-27 — Hard launch the Agency Platform only; Nov reports skipped, Nov maintenance written off → `Decisions/2026-11-27 Hard launch the Agency Platform only; Nov reports skipped, Nov maintenance written off.md`
 - 2026-11-27 — Correction: the `/admin` org-isolation fix is already live; sign-off is now retroactive → `Decisions/2026-11-27 Correction the admin org-isolation fix is already live; sign-off is now retroactive.md`
 - 2026-09-11 — Website Builder build → launch → guided next steps: UX/UI Director visual re-review — real tooling gap, source-level re-review, three real fixes, one follow-up scoped and not built → `Decisions/2026-09-11 Website Builder build → launch → guided next steps UXUI Director visual re-review — real tooling ga.md`
 - 2026-09-11 — Website Builder build → launch → guided next steps: Product Director sanity-check, verdict PASS with two flags for Hamish → `Decisions/2026-09-11 Website Builder build → launch → guided next steps Product Director sanity-check, verdict PASS with.md`

@@ -29,6 +29,19 @@ function lastCalendarMonth(now = new Date()) {
   return { periodStart, periodEnd };
 }
 
+// Report periods the scheduled cron deliberately skips. November 2026 fell
+// almost entirely inside the 2026-10-08 -> 2026-11-27 operations pause (no
+// site checks or inbox triage ran), so its report would have gone to
+// clients near-empty; Hamish chose to skip it (2026-11-27). Manual
+// generation via generateMonthlyReport() is unaffected. Self-expiring: from
+// the 1 Jan 2027 run onwards this matches nothing.
+export const SKIPPED_SCHEDULED_REPORT_PERIODS = ["2026-11"];
+
+export function isScheduledReportPeriodSkipped(now = new Date()): boolean {
+  const { periodStart } = lastCalendarMonth(now);
+  return SKIPPED_SCHEDULED_REPORT_PERIODS.includes(toDateStr(periodStart).slice(0, 7));
+}
+
 // Reads back the same local Y/M/D used to construct the Date in
 // lastCalendarMonth() — never round-trips through toISOString(), which
 // converts to UTC and silently shifts the date by a day on a server

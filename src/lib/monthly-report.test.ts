@@ -117,3 +117,16 @@ describe("generateMonthlyReport — email branching", () => {
     expect(result).toEqual({ ok: true, reportId: "report-1" });
   });
 });
+
+describe("isScheduledReportPeriodSkipped", () => {
+  it("skips the 1 Dec 2026 run (November 2026 period, inside the operations pause)", async () => {
+    const { isScheduledReportPeriodSkipped } = await import("./monthly-report");
+    expect(isScheduledReportPeriodSkipped(new Date(2026, 11, 1, 9, 30))).toBe(true);
+  });
+
+  it("does not skip the runs either side of it", async () => {
+    const { isScheduledReportPeriodSkipped } = await import("./monthly-report");
+    expect(isScheduledReportPeriodSkipped(new Date(2026, 10, 1, 9, 30))).toBe(false);
+    expect(isScheduledReportPeriodSkipped(new Date(2027, 0, 1, 9, 30))).toBe(false);
+  });
+});

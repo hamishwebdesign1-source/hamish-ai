@@ -18,8 +18,8 @@ himself.
 Read, in order:
 1. `docs/ai-team/README.md` — the team roster and approval boundaries.
 2. `docs/ai-team/PRODUCT.md` — vision, current real status, standing
-   constraints (no active outreach before 2026-11-09; real data or
-   nothing).
+   constraints (launch focus is the Agency Platform only; outward-facing
+   steps need Hamish's go-ahead; real data or nothing).
 3. `docs/ai-team/PRODUCT-ROADMAP.md` and `docs/ai-team/BACKLOG.md` (open
    items plus a one-line index of completed ones), and the one-line index in
    `docs/ai-team/DECISIONS.md` — don't propose a workstream that duplicates
