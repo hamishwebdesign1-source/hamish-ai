@@ -102,7 +102,7 @@ const platformFaqs = [
   {
     question: "Is this live yet?",
     answer:
-      "Built and running internally — HamishAI's own leads, outreach and client reporting run on this exact system. It's now open for self-serve signup: start a free 7-day trial, no card required. Prefer to talk it through first? Book a call instead.",
+      "Built and running internally — HamishAI's own prospecting, research and outreach drafting run on this exact system. It's now open for self-serve signup: start a free 7-day trial, no card required. Prefer to talk it through first? Book a call instead.",
   },
 ];
 
@@ -334,7 +334,7 @@ export default async function HomePage() {
               <div>
                 <p className="font-heading text-lg font-semibold">Built for HamishAI. Now available to you.</p>
                 <p className="mt-2 max-w-2xl text-muted-foreground">
-                  Built and running internally first — HamishAI&apos;s own leads, outreach and client reporting run on this exact
+                  Built and running internally first — HamishAI&apos;s own prospecting, research and outreach drafting run on this exact
                   system. Now opening access to outside agencies.
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -368,7 +368,7 @@ export default async function HomePage() {
                 >
                   {plan.highlighted && (
                     <Badge className="absolute -top-3 left-6 bg-accent text-accent-foreground">
-                      Most agencies start here
+                      Recommended
                     </Badge>
                   )}
                   <span className="flex size-11 items-center justify-center rounded-xl bg-accent/10 text-accent">

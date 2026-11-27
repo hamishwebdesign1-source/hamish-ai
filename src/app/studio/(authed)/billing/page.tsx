@@ -390,7 +390,7 @@ export default async function StudioBillingPage({
               className={`flex flex-col rounded-2xl border p-5 ${plan.highlighted ? "border-accent/50 shadow-lg shadow-accent/10" : "border-border"}`}
             >
               {plan.highlighted && !isCurrent && (
-                <Badge className="mb-3 w-fit bg-accent text-accent-foreground">Most agencies start here</Badge>
+                <Badge className="mb-3 w-fit bg-accent text-accent-foreground">Recommended</Badge>
               )}
               {isCurrent && <Badge className="mb-3 w-fit" variant="secondary">Current plan</Badge>}
               <span className="flex size-10 items-center justify-center rounded-xl bg-accent/10 text-accent">

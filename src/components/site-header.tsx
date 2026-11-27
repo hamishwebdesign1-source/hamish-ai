@@ -74,7 +74,11 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
+        {/* lg, not md: at 768-1023px the consultancy's 6 links plus the
+            "Book a free AI consultation" button overflowed and wrapped into
+            the wordmark (2026-11-27 launch smoke test). Below lg the
+            hamburger menu takes over. */}
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-10">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -100,6 +104,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* The homepage is Platform-first, so a small-business owner
+              sent to hamishai.org by word of mouth or outreach had no route
+              to the consultancy at all (2026-11-27 launch review). Muted and
+              xl-only on desktop so it doesn't crowd the primary CTA; also
+              in the mobile menu below. */}
+          {isPlatformContext && (
+            <Link
+              href="/agency"
+              className="hidden whitespace-nowrap text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground xl:inline"
+            >
+              Running a local business? →
+            </Link>
+          )}
           {/* Deliberately not in siteConfig.nav, alongside the pages
               that sell Hamish AI's own services — real feedback (a Skool
               reply, 19 Aug 2026) flagged that a local business owner
@@ -128,7 +145,7 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/"
-              className="hidden text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground lg:inline"
+              className="hidden whitespace-nowrap text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground xl:inline"
             >
               Launch an AI agency →
             </Link>
@@ -149,7 +166,7 @@ export function SiteHeader() {
           <Button
             size="icon"
             variant="ghost"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -160,7 +177,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav aria-label="Primary" className="animate-in fade-in slide-in-from-top-2 border-t border-border/60 bg-background px-6 py-4 duration-200 md:hidden">
+        <nav aria-label="Primary" className="animate-in fade-in slide-in-from-top-2 border-t border-border/60 bg-background px-6 py-4 duration-200 lg:hidden">
           <div className="flex flex-col gap-4">
             {navItems.map((item) => (
               <Link
@@ -209,6 +226,15 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
               >
                 Launch an AI agency →
+              </Link>
+            )}
+            {isPlatformContext && (
+              <Link
+                href="/agency"
+                className="text-center text-xs text-muted-foreground underline decoration-border underline-offset-4"
+                onClick={() => setOpen(false)}
+              >
+                Running a local business? →
               </Link>
             )}
           </div>

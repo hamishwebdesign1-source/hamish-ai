@@ -21,7 +21,7 @@ export default function PortfolioPage() {
       <PortfolioJsonLd />
       <PageHero
         eyebrow="Portfolio"
-        title="Case studies, not just concepts."
+        title="Concept builds you can actually click through."
         description="Illustrative projects built to demonstrate the range of redesigns and AI features on offer — not real clients yet. Each one links to a fully working live site, not a static mock-up."
         visual={
           <div className="relative mx-auto h-64 w-full max-w-sm">

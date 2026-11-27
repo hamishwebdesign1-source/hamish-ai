@@ -109,7 +109,7 @@ export function formatMonthlyPrice(pence: number): string {
 }
 
 // A single top-up pack, deliberately priced well under the cheapest
-// plan's own per-prospect rate (Starter: £59/30 = ~£1.97 each; this is
+// plan's own per-prospect rate (Starter: £19/30 = ~63p each; this is
 // 45p each) — an enticing "just get me over the hump" purchase, not a
 // second pricing ladder. One-time Stripe Price (mode: "payment"), not a
 // recurring one, set up the same way as the three plans above (Product

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isRateLimited, getClientKey } from "@/lib/chat-rate-limit";
 import Anthropic from "@anthropic-ai/sdk";
 import { stripMarkdownEmphasis } from "@/lib/strip-markdown-emphasis";
 
@@ -26,6 +27,16 @@ Style: plain-spoken, straightforward, a little dry — like talking to someone w
 Formatting: plain text only, no markdown, no asterisks for emphasis.`;
 
 export async function POST(request: Request) {
+  // Public, unauthenticated, and on the same Anthropic key as Studio — one
+  // per-IP bucket shared across every concept page's chat, separate from
+  // the main site chat's bucket (same 20 per 10 minutes default).
+  if (await isRateLimited(`concept-chat:${getClientKey(request)}`)) {
+    return NextResponse.json(
+      { error: "Too many messages — please try again in a few minutes." },
+      { status: 429 }
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const messages = Array.isArray(body?.messages) ? body.messages : null;
   if (!messages || !messages.length) {
