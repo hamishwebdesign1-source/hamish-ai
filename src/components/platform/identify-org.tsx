@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import posthog from "posthog-js";
+import { getPosthogKey } from "@/lib/posthog-config";
 
 // Bridges two currently-disconnected PostHog streams: analytics-provider.tsx's
 // client-side autocapture (anonymous pageviews/clicks on the marketing site
@@ -27,7 +28,7 @@ import posthog from "posthog-js";
 // PostHog's own recommended pattern for a logged-in app, not a workaround.
 export function IdentifyOrg({ orgId }: { orgId: string }) {
   useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;
+    if (!getPosthogKey()) return;
     posthog.identify(orgId);
   }, [orgId]);
 

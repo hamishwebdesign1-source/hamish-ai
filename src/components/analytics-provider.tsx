@@ -2,10 +2,11 @@
 
 import { useEffect } from "react";
 import posthog from "posthog-js";
+import { getPosthogKey, POSTHOG_HOST } from "@/lib/posthog-config";
 
 // Client-side half of analytics.ts — pageview/session autocapture across
-// the whole app (public site, Studio, portal), inert until
-// NEXT_PUBLIC_POSTHOG_KEY is actually set. Initialised once on mount
+// the whole app (public site, Studio, portal), inert outside production
+// builds (see posthog-config.ts). Initialised once on mount
 // rather than at module scope, since this file is imported into the root
 // layout and runs on every render otherwise.
 //
@@ -26,11 +27,11 @@ import posthog from "posthog-js";
 // instead of quietly leaving a compliance gap under it.
 export function AnalyticsProvider() {
   useEffect(() => {
-    const apiKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+    const apiKey = getPosthogKey();
     if (!apiKey || posthog.__loaded) return;
 
     posthog.init(apiKey, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com",
+      api_host: POSTHOG_HOST,
       person_profiles: "identified_only",
       capture_pageview: true,
       capture_pageleave: true,

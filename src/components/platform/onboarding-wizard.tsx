@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { platformPlans, formatMonthlyPrice, type PlatformPlanSlug } from "@/lib/platform-plans";
 import { AGENCY_TYPES } from "@/lib/agency-types";
 import { submitOnboarding } from "@/app/platform/onboarding/actions";
+import { getPosthogKey } from "@/lib/posthog-config";
 
 // Steps 2–6 of the Agency Platform onboarding flow (step 1, sign up, is
 // already done by the time this renders — see page.tsx's server-side
@@ -94,21 +95,21 @@ export function OnboardingWizard({ email, initialPlan }: { email: string; initia
   // mount effect closes that gap without duplicating next()/back()'s own
   // capture on every subsequent step.
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_POSTHOG_KEY) posthog.capture("onboarding_step_viewed", { step: "start" });
+    if (getPosthogKey()) posthog.capture("onboarding_step_viewed", { step: "start" });
   }, []);
 
   function next() {
     if (stepIndex < STEPS.length - 1) {
       const nextStep = STEPS[stepIndex + 1];
       setStep(nextStep);
-      if (process.env.NEXT_PUBLIC_POSTHOG_KEY) posthog.capture("onboarding_step_viewed", { step: nextStep });
+      if (getPosthogKey()) posthog.capture("onboarding_step_viewed", { step: nextStep });
     }
   }
   function back() {
     if (stepIndex > 0) {
       const prevStep = STEPS[stepIndex - 1];
       setStep(prevStep);
-      if (process.env.NEXT_PUBLIC_POSTHOG_KEY) posthog.capture("onboarding_step_viewed", { step: prevStep });
+      if (getPosthogKey()) posthog.capture("onboarding_step_viewed", { step: prevStep });
     }
   }
   function toggleService(service: string) {
