@@ -86,8 +86,11 @@ Weeks 3–4: calls, prototypes, first founding client, day-28 go/no-go.
    all four `STRIPE_PRICE_PLATFORM_*` (incl. `_CREDIT_PACK`, missing from
    `.env.example`) are live-mode; `CRON_SECRET` set; `GOOGLE_REFRESH_TOKEN`
    still valid; dce52f1 deployed and the Cron Jobs tab shows 13.
-7. **[H] Vercel Hobby is non-commercial-use only** — move to Pro before
-   driving paid signups (cost).
+7. **[H] Vercel Hobby is non-commercial-use only** — not a technical
+   blocker. Hamish's call (2026-11-27): launch on Hobby, upgrade to Pro
+   ($20/mo per member; remove extra seats first) on the first paying
+   customer or if traffic picks up. Accepted risk: Vercel may ask to
+   upgrade or pause the project.
 8. **[H] Set `CALENDLY_URL`** — `/book` (the main consultancy CTA, linked
    from 18 pages) currently says "Calendar coming very soon".
 9. **[H] Retroactive sign-off on the /admin cross-tenant fix** — it is
