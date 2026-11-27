@@ -55,10 +55,18 @@ becomes a real, recurring workload — see `docs/ai-team/DECISIONS.md`.
   the real source of truth) — tech stack, data model, the two-billing-layers
   distinction, RLS vs service-role, the Agency Platform layer.
 - **`DESIGN-SYSTEM.md`** — tokens, components, UX principles specific to this codebase.
-- **`DECISIONS.md`** — a running log of real product/technical decisions and why.
-- **`AGENT-LOG.md`** — a running log of what agents actually did.
+- **`DECISIONS.md`** — index of real product/technical decisions; full text in the vault.
+- **`AGENT-LOG.md`** — index of what agents actually did; full text in the vault.
 - **`HANDOFF-FORMAT.md`** — the shape every agent's output takes, so they're interoperable.
-- **`BACKLOG.md`** — structured tasks, turned from ideas by the Product Director.
+- **`BACKLOG.md`** — open structured tasks, turned from ideas by the Product Director; completed items archived in the vault.
+- **`LAUNCH-CHECKLIST.md`** — the 2026-11-27 hard-launch readiness checklist.
+
+**Archive in Obsidian (since 2026-11-27).** Full decisions, the agent log
+and completed backlog items live in Hamish's Obsidian vault at
+`C:\Users\hamis\OneDrive\Documents\Obsidian Vault\HamishAI Team` (index note: `HamishAI Team.md`), so agents
+don't read ~110k tokens of history on every mission. `Grep` it for a topic
+and `Read` only matching notes. It's a local OneDrive folder: cloud
+sessions can't reach it, and the pre-move text is in git at `4a91c7a`.
 
 ## Approval boundaries
 

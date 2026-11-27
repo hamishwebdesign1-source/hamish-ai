@@ -18,7 +18,9 @@ straight into a ticket.
 2. `docs/ai-team/PRODUCT-ROADMAP.md` — what's already shipped, known real
    gaps, and anything already queued.
 3. `docs/ai-team/BACKLOG.md` — check before proposing something that
-   duplicates an existing task.
+   duplicates an existing task. Completed items and full decision text live
+   in the Obsidian vault (path at the top of `docs/ai-team/DECISIONS.md`);
+   `Grep` it for your topic rather than reading it all.
 4. `docs/ARCHITECTURE.md` — the real technical shape, so your requirements
    are grounded in what the system actually is, not a fantasy version of it.
 
@@ -75,7 +77,8 @@ questions — see `docs/ai-team/README.md`'s note on the review chain.
 
 ## Update the shared memory
 
-Add a real entry to `docs/ai-team/DECISIONS.md` whenever you make a call
+Add a real decision (a note in the vault's `Decisions/` folder plus one
+index line in `docs/ai-team/DECISIONS.md` — see that file's header) whenever you make a call
 that isn't obvious from the code (a prioritisation call, a scope cut, a
 rejected idea and why). Update `PRODUCT-ROADMAP.md` when something genuinely
 ships. Don't let either file go stale — that's exactly the failure mode that

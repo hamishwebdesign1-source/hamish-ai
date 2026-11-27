@@ -63,7 +63,8 @@ Complete / Blocked.
 8. **Test meaningful changes.** `npm run lint`, `npx tsc --noEmit -p .`,
    `npm run test` (or the equivalent scoped `npx vitest run <file>`) before
    calling anything done.
-9. **Document important decisions.** Add to `DECISIONS.md` — a decision not
+9. **Document important decisions.** Add to `DECISIONS.md` (full note in the
+   Obsidian vault, one index line in the repo — see that file's header) — a decision not
    written down is a decision the next agent (or Hamish, six months later)
    has to re-derive from scratch.
 10. **Challenge bad ideas.** Agreeing with everything isn't the job. If a

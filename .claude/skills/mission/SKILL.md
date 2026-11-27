@@ -20,9 +20,14 @@ Read, in order:
 2. `docs/ai-team/PRODUCT.md` — vision, current real status, standing
    constraints (no active outreach before 2026-11-09; real data or
    nothing).
-3. `docs/ai-team/PRODUCT-ROADMAP.md` and `docs/ai-team/BACKLOG.md` — don't
-   propose a workstream that duplicates something already shipped, already
-   in flight, or already explicitly rejected in `docs/ai-team/DECISIONS.md`.
+3. `docs/ai-team/PRODUCT-ROADMAP.md` and `docs/ai-team/BACKLOG.md` (open
+   items plus a one-line index of completed ones), and the one-line index in
+   `docs/ai-team/DECISIONS.md` — don't propose a workstream that duplicates
+   something already shipped, already in flight, or already explicitly
+   rejected. Full text of decisions, completed backlog items and the agent
+   log lives in the Obsidian vault (`C:\Users\hamis\OneDrive\Documents\Obsidian Vault\HamishAI Team`): `Grep` it for the
+   mission's topic and `Read` only the notes that match — never read the
+   whole archive. Tell each specialist you dispatch the same.
 4. `docs/ARCHITECTURE.md` — so the workstreams you design are grounded in
    what the system actually is.
 
@@ -98,10 +103,14 @@ Give Hamish ONE concise report, not a dump of every agent's raw output:
 
 ## Step 5 — update shared memory
 
-- `docs/ai-team/AGENT-LOG.md` — one short entry for this mission.
-- `docs/ai-team/DECISIONS.md` — any real decision made along the way.
+- Agent log — one short note for this mission in the vault's `Agent Log/`,
+  plus one index line at the top of `docs/ai-team/AGENT-LOG.md`.
+- Decisions — each real decision as a note in the vault's `Decisions/`,
+  plus one index line in `docs/ai-team/DECISIONS.md`.
 - `docs/ai-team/PRODUCT-ROADMAP.md` — anything genuinely shipped.
-- `docs/ai-team/BACKLOG.md` — anything scoped but not yet done.
+- `docs/ai-team/BACKLOG.md` — anything scoped but not yet done; move
+  finished items to the vault's `Backlog Archive/` (see that file's
+  "Complete" section).
 
 Do this before ending the turn — an agent team whose memory doesn't update
 is exactly the failure mode `docs/ARCHITECTURE.md` already suffered once
