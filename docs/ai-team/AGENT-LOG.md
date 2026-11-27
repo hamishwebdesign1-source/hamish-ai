@@ -752,3 +752,20 @@ individually checked against `git log`, not assumed correct because it
 was filed there.
 
 No application code touched — docs-only.
+
+## 2026-11-27 — "Hard launch" readiness mission (assessment only)
+
+HamishAI restarted today after the 2026-10-08 pause (crons restored in
+`dce52f1`). Hamish asked for a hard launch; ran Lead Engineer (technical
+and first-run cron behaviour), QA (live smoke test of hamishai.org),
+Security Auditor and Product Director in parallel. Growth & Analytics'
+read-only production-data audit was blocked by the session's permission
+classifier and did not run.
+
+Headline findings: the production Supabase host returns NXDOMAIN (verified
+by the orchestrator) — sign-up/sign-in/crons are down until it is
+restored; email-inbox and autonomous follow-ups have no age cap and will
+act on a 50-day backlog once the DB is back; Next 16.2.10 has
+critical/high advisories; 19 concept chat routes are not rate-limited.
+Everything consolidated into `docs/ai-team/LAUNCH-CHECKLIST.md`. No
+application code changed, nothing pushed.

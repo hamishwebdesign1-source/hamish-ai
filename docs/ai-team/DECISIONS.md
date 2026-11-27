@@ -2542,3 +2542,17 @@ passes, 1 live QA pass, zero evidence of actual misuse found at any
 point. `docs/ai-team/README.md`'s approval boundary requires Hamish's
 explicit sign-off before this ships (security-sensitive, touches
 cross-tenant data isolation) — nothing pushed to `origin/main` yet.
+
+## 2026-11-27 — Correction: the `/admin` org-isolation fix is already live; sign-off is now retroactive
+
+The two entries above say "nothing pushed to `origin/main` yet". That is
+no longer true: Security Auditor (hard-launch mission) found all four
+rounds (`08662cc`/`3024899`/`a9644ff`/`47f4489`) in `origin/main` by
+2026-09-11 at the latest, with no recorded sign-off from Hamish first.
+Re-verified against current code: all 41 admin actions touching tenant
+tables are scoped to `HAMISHAI_ORG_ID`. Hamish's sign-off is still
+outstanding and is now retroactive — see `LAUNCH-CHECKLIST.md` item 9.
+No product decision was made in this mission: the recommended launch
+shape (consultancy-led, Platform open-door, day-28 gate) is a Product
+Director recommendation awaiting Hamish, recorded in
+`LAUNCH-CHECKLIST.md`, not a decision.
