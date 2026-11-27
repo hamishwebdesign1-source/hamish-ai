@@ -122,6 +122,17 @@ function extractPlainText(part: gmail_v1.Schema$MessagePart | undefined): string
   return "";
 }
 
+// Only triage recent mail. Without a date window the search picks up every
+// unprocessed client email ever received, so after any gap in cron runs
+// (e.g. the 2026-10-08 -> 2026-11-27 pause) a single run would AI-triage,
+// and possibly auto-reply to, weeks-old messages a human may already have
+// answered. Older unlabelled mail is left alone for a human to handle.
+export const INBOX_TRIAGE_MAX_AGE_DAYS = 3;
+
+export function buildClientInboxQuery(clientEmail: string, processedLabelId: string): string {
+  return `from:${clientEmail} in:inbox -label:${processedLabelId} newer_than:${INBOX_TRIAGE_MAX_AGE_DAYS}d`;
+}
+
 export async function checkEmailInbox() {
   const auth = getGoogleAuthClient();
   if (!auth) return { error: "Google inbox is not configured." as const };
@@ -145,7 +156,7 @@ export async function checkEmailInbox() {
 
     const { data: listResult } = await gmail.users.messages.list({
       userId: "me",
-      q: `from:${client.email} in:inbox -label:${labelId}`,
+      q: buildClientInboxQuery(client.email, labelId),
       maxResults: 10,
     });
 

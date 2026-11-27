@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isAuthenticatedSender } from "./email-inbox";
+import { buildClientInboxQuery, isAuthenticatedSender } from "./email-inbox";
 
 // Backlog: "email-inbox.ts's inbound-triage matching is From-header-only —
 // no spoofing check." The Gmail search matches purely on the From header;
@@ -121,5 +121,13 @@ describe("isAuthenticatedSender", () => {
       { name: "Authentication-Results", value: "MX.Google.COM; dkim=pass; spf=pass" },
     ];
     expect(isAuthenticatedSender(headers)).toBe(true);
+  });
+});
+
+describe("buildClientInboxQuery", () => {
+  it("limits the search to the last 3 days so a gap in cron runs never triages a weeks-old backlog", () => {
+    expect(buildClientInboxQuery("client@example.com", "Label_123")).toBe(
+      "from:client@example.com in:inbox -label:Label_123 newer_than:3d"
+    );
   });
 });

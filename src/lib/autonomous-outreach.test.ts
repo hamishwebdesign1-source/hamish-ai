@@ -231,3 +231,32 @@ describe("sendAutonomousFollowUps", () => {
     expect(result.sent).toBe(1);
   });
 });
+
+describe("stale follow-up cap", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+
+  it("never auto-sends a follow-up whose last contact is older than MAX_AUTO_FOLLOW_UP_AGE_DAYS (e.g. a backlog after a cron pause)", async () => {
+    const stale = followUpDueProspect({ contacted_at: new Date(Date.now() - 50 * DAY).toISOString() });
+    getSupabaseAdminMock.mockReturnValue(
+      buildAdmin([{ id: "org-1", name: "Their Agency", brand: { autonomousOutreachEnabled: true, replyToEmail: "owner@theiragency.com" } }], {
+        "org-1": [stale],
+      })
+    );
+    const { sendAutonomousFollowUps } = await import("./autonomous-outreach");
+
+    const result = await sendAutonomousFollowUps();
+
+    expect(result).toEqual({ sent: 0, byOrg: {} });
+    expect(sendOrgEmailMock).not.toHaveBeenCalled();
+  });
+
+  it("isTooStaleForAutoFollowUp: allows up to 14 days, refuses beyond, and refuses a missing date", async () => {
+    const { isTooStaleForAutoFollowUp, MAX_AUTO_FOLLOW_UP_AGE_DAYS } = await import("./autonomous-outreach");
+    const now = new Date("2026-11-28T11:00:00Z");
+    expect(MAX_AUTO_FOLLOW_UP_AGE_DAYS).toBe(14);
+    expect(isTooStaleForAutoFollowUp(new Date(now.getTime() - 8 * DAY).toISOString(), now)).toBe(false);
+    expect(isTooStaleForAutoFollowUp(new Date(now.getTime() - 14 * DAY).toISOString(), now)).toBe(false);
+    expect(isTooStaleForAutoFollowUp(new Date(now.getTime() - 15 * DAY).toISOString(), now)).toBe(true);
+    expect(isTooStaleForAutoFollowUp(null, now)).toBe(true);
+  });
+});

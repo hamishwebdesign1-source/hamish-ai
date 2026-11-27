@@ -31,6 +31,19 @@ import type { SalesKit } from "@/lib/draft-sales-kit";
 
 const MAX_AUTO_SENDS_PER_ORG_PER_RUN = 5;
 
+// getLeadCadenceAction() has no upper bound on "due" — a prospect last
+// called months ago is still "follow_up". That's right for the human
+// queue, but an automatic email that late reads as stale (and after any
+// gap in cron runs would fire a whole backlog at once). Past this age the
+// prospect stays in the Command Centre queue for a human to decide.
+export const MAX_AUTO_FOLLOW_UP_AGE_DAYS = 14;
+
+export function isTooStaleForAutoFollowUp(contactedAt: string | null, now: Date): boolean {
+  if (!contactedAt) return true;
+  const ageMs = now.getTime() - new Date(contactedAt).getTime();
+  return ageMs > MAX_AUTO_FOLLOW_UP_AGE_DAYS * 24 * 60 * 60 * 1000;
+}
+
 type CadenceProspectRow = {
   id: string;
   business_name: string;
@@ -61,6 +74,7 @@ async function sendForOrg(
   for (const p of (prospects ?? []) as CadenceProspectRow[]) {
     if (sent >= MAX_AUTO_SENDS_PER_ORG_PER_RUN) break;
     if (getLeadCadenceAction(p) !== "follow_up") continue;
+    if (isTooStaleForAutoFollowUp(p.contacted_at, now)) continue;
 
     const followUp = p.sales_kit?.follow_up_email;
     if (!followUp?.subject || !followUp?.body) {
